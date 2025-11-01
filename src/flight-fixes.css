@@ -1,0 +1,157 @@
+/* Flight card compact fixes + responsive scaling based on each card's width */
+
+/* Make each flight card a container so typography can respond to its width */
+#flights-container > .bg-white.rounded-2xl.shadow-md,
+.flights-container > .bg-white.rounded-2xl.shadow-md,
+.flights-container .bg-white.rounded-2xl.shadow-md {
+  container-type: inline-size;
+  container-name: flightcard;
+}
+
+/* Base compact tweaks (works in all contexts) */
+#flights-container .grid > *,
+.flights-container .grid > * { min-width: 0 !important; }
+#flights-container .sm\:min-w-\[160px\],
+#flights-container .sm\:min-w-\[120px\],
+.flights-container .sm\:min-w-\[160px\],
+.flights-container .sm\:min-w-\[120px\] { min-width: 0 !important; }
+#flights-container .font-semibold,
+.flights-container .font-semibold { overflow-wrap: anywhere; word-break: break-word; }
+
+/* Phone-view baseline */
+.phone-view #flights-container > .bg-white.rounded-2xl.shadow-md,
+.phone-view .flights-container > .bg-white.rounded-2xl.shadow-md,
+.phone-view .flights-container .bg-white.rounded-2xl.shadow-md { padding: 8px !important; }
+.phone-view #flights-container .grid { gap: 6px !important; }
+.phone-view #flights-container img,
+.phone-view .flights-container img { width: 22px !important; height: 22px !important; }
+.phone-view #flights-container .w-24,
+.phone-view .flights-container .w-24 { width: 52px !important; }
+.phone-view #flights-container .text-2xl { font-size: 0.9rem !important; line-height: 1.12 !important; }
+.phone-view #flights-container .text-xl { font-size: 0.8rem !important; line-height: 1.12 !important; }
+.phone-view #flights-container .text-xs { font-size: 0.56rem !important; }
+.phone-view #flights-container .font-medium { font-size: 0.74rem !important; }
+.phone-view #flights-container .text-gray-900.font-semibold { font-size: 0.78rem !important; line-height: 1.1 !important; }
+.phone-view #flights-container span.rounded-full.inline-block.mt-1 { font-size: 0.54rem !important; padding: 1px 5px !important; }
+
+/* Container queries: scale content based on each card's actual width */
+@container flightcard (max-width: 560px) {
+  .grid { gap: clamp(4px, 1.6cqw, 10px) !important; }
+  img { width: clamp(18px, 7cqw, 24px) !important; height: clamp(18px, 7cqw, 24px) !important; }
+  .w-24 { width: clamp(40px, 16cqw, 60px) !important; }
+  .text-2xl { font-size: clamp(0.82rem, 3.2cqw, 0.96rem) !important; line-height: 1.12 !important; }
+  .text-xl { font-size: clamp(0.74rem, 2.8cqw, 0.9rem) !important; line-height: 1.12 !important; }
+  .font-medium { font-size: clamp(0.68rem, 2.6cqw, 0.84rem) !important; }
+  .text-xs { font-size: clamp(0.5rem, 2.2cqw, 0.62rem) !important; }
+  .text-gray-900.font-semibold { font-size: clamp(0.7rem, 2.6cqw, 0.88rem) !important; }
+  span.rounded-full.inline-block.mt-1 { font-size: clamp(0.46rem, 1.8cqw, 0.6rem) !important; padding: 1px clamp(4px, 1.6cqw, 6px) !important; }
+}
+
+@container flightcard (max-width: 420px) {
+  .text-2xl { font-size: clamp(0.78rem, 3cqw, 0.9rem) !important; }
+  .text-xl { font-size: clamp(0.7rem, 2.6cqw, 0.82rem) !important; }
+  .font-medium { font-size: clamp(0.64rem, 2.4cqw, 0.76rem) !important; }
+  .text-xs { font-size: clamp(0.48rem, 1.8cqw, 0.56rem) !important; }
+  .text-gray-900.font-semibold { font-size: clamp(0.66rem, 2.4cqw, 0.78rem) !important; }
+}
+
+/* Make the grid symmetric: equal spacing on left and right of duration */
+@media (min-width: 640px) {
+  .flight-grid { grid-template-columns: 120px 1fr 120px !important; gap: 12px !important; }
+}
+
+/* Tighter symmetric layout on small viewports */
+@media (max-width: 640px) {
+  /* Make departure and arrival columns very narrow and reduce gap so they sit close to the duration */
+  .flight-grid { gap: 1px !important; grid-template-columns: 32px 1fr 32px !important; }
+  /* Reduce internal padding of the left/right blocks so content moves nearer the duration */
+  .flight-grid > div { padding-left: 0; padding-right: 0; }
+  .flight-grid > div:first-child { padding-right: 0; }
+  .flight-grid > div:last-child { padding-left: 0; }
+  /* Right-align departure content so it hugs the duration column */
+  .flight-grid .flight-departure { align-items: flex-end; }
+  .flight-grid .flight-arrival { align-items: flex-start; }
+  /* Reduce card padding on small screens to save space */
+  #flights-container > .bg-white.rounded-2xl.shadow-md,
+  .flights-container > .bg-white.rounded-2xl.shadow-md,
+  .flights-container .bg-white.rounded-2xl.shadow-md { padding: 4px !important; }
+  /* Reduce gap between card columns (airline, grid, price) */
+  #flights-container > .bg-white.rounded-2xl.shadow-md,
+  .flights-container > .bg-white.rounded-2xl.shadow-md,
+  .flights-container .bg-white.rounded-2xl.shadow-md { gap: 6px !important; }
+  /* Pull the central grid slightly left/right to reduce visual gap to airline/duration */
+  .flight-grid { margin-left: -8px !important; margin-right: -8px !important; }
+  /* Tighten airline name max-width to keep layout compact */
+  #flights-container .flight-airline-name, .flights-container .flight-airline-name { max-width: 70px; }
+}
+
+@container flightcard (max-width: 340px) {
+  .text-2xl { font-size: clamp(0.72rem, 2.8cqw, 0.84rem) !important; }
+  .text-xl { font-size: clamp(0.66rem, 2.4cqw, 0.76rem) !important; }
+  .font-medium { font-size: clamp(0.6rem, 2.2cqw, 0.72rem) !important; }
+  .text-xs { font-size: clamp(0.46rem, 1.6cqw, 0.52rem) !important; }
+  .text-gray-900.font-semibold { font-size: clamp(0.62rem, 2.2cqw, 0.72rem) !important; }
+}
+
+/* Safety: ensure long airline names wrap, not overflow */
+#flights-container .flex.items-center.gap-3 div > .font-semibold { white-space: normal !important; }
+
+/* Consistent meta styling for airport codes and dates */
+#flights-container .flight-meta, .flights-container .flight-meta {
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+/* Base layout for price: keep currency and amount inline on desktop */
+.flight-price { display: inline-flex; align-items: baseline; gap: 0.25rem; }
+.flight-price .price-currency { opacity: 0.9; }
+.flight-price .price-amount { font-weight: 700; }
+
+/* Smaller airline name and price on compact views */
+@media (max-width: 640px) {
+  #flights-container .flight-airline-name, .flights-container .flight-airline-name { font-size: 0.8rem !important; }
+  #flights-container .flight-price, .flights-container .flight-price { font-size: 0.88rem !important; }
+  #flights-container .flight-meta, .flights-container .flight-meta { font-size: 0.68rem !important; }
+}
+
+/* Phone-view specific tightening inside the chat's device preview */
+.phone-view #flights-container .flight-airline-name, .phone-view .flights-container .flight-airline-name { font-size: 0.74rem !important; }
+.phone-view #flights-container .flight-price, .phone-view .flights-container .flight-price { font-size: 0.82rem !important; display: inline-flex; align-items: baseline; gap: 0.15rem; white-space: nowrap; flex-wrap: nowrap; }
+
+/* Keep currency symbol and amount on same line on small views */
+.phone-view #flights-container .flight-price .price-currency, .phone-view .flights-container .flight-price .price-currency { display: inline-block; font-size: 0.95em; margin-right: 0.08rem; }
+.phone-view #flights-container .flight-price .price-amount, .phone-view .flights-container .flight-price .price-amount { display: inline-block; font-weight: 600; }
+
+@media (max-width: 420px) {
+  #flights-container .flight-price, .flights-container .flight-price {
+    gap: 0.06rem;
+    font-size: 0.78rem !important;
+  }
+  #flights-container .flight-price .price-currency { font-size: 0.9em; }
+}
+.phone-view #flights-container .flight-meta, .phone-view .flights-container .flight-meta { font-size: 0.6rem !important; line-height: 1.12 !important; }
+
+/* Container queries reinforce consistency based on each card width */
+@container flightcard (max-width: 420px) {
+  .flight-airline-name { font-size: clamp(0.68rem, 2.6cqw, 0.8rem) !important; }
+  .flight-price { font-size: clamp(0.7rem, 2.8cqw, 0.86rem) !important; }
+  .flight-meta { font-size: clamp(0.5rem, 2.0cqw, 0.62rem) !important; line-height: 1.12 !important; }
+}
+
+/* Small-screen consistent card height (match desktop-like compact rows) */
+@media (max-width: 640px) {
+  #flights-container > .bg-white.rounded-2xl.shadow-md,
+  .flights-container > .bg-white.rounded-2xl.shadow-md,
+  .flights-container .bg-white.rounded-2xl.shadow-md {
+    min-height: 96px; /* compact, desktop-like height */
+    display: flex;
+    align-items: center;
+  }
+  #flights-container .grid, .flights-container .grid { align-items: center; }
+  #flights-container .flight-airline-name, .flights-container .flight-airline-name {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 140px;
+  }
+}
